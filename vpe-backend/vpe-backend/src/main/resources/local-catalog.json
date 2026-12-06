@@ -1,0 +1,83 @@
+[
+  {
+    "kind": "service",
+    "name": "Industrial Equipment Inspection & Diagnostics",
+    "description": "Systematic on-site condition assessment, vibration analysis, and mechanical/electrical diagnostic evaluations to prevent catastrophic failures.",
+    "locations": "Tadepalligudem, Eluru, Bhimavaram, All Locations",
+    "contactInfo": "+91 800-000-0000 | dispatch@vpe.com",
+    "charges": "₹2,500 · ₹600/hr",
+    "active": true
+  },
+  {
+    "kind": "service",
+    "name": "Root-Cause Machine Breakdown Troubleshooting",
+    "description": "High-priority diagnostics for unexpected shutdowns, motor trips, PLC automated anomalies, and power transmission bottlenecks.",
+    "locations": "Tadepalligudem, West Godavari, East Godavari, All Locations",
+    "contactInfo": "+91 98765 43210 | emergency@vpe.com",
+    "charges": "₹3,500 · ₹850/hr",
+    "active": true
+  },
+  {
+    "kind": "service",
+    "name": "Precision Machinery Repair & Component Overhaul",
+    "description": "Precision mechanical restoration, dynamic rotor balancing, bearing replacements, and pump overhaul for agro-industrial processing lines.",
+    "locations": "Tadepalligudem, Rajahmundry, Visakhapatnam, All Locations",
+    "contactInfo": "+91 98480 12345 | workshop@vpe.com",
+    "charges": "",
+    "active": true
+  },
+  {
+    "kind": "service",
+    "name": "Preventive Plant Maintenance & AMC Programs",
+    "description": "Scheduled periodic maintenance contracts, scheduled lubricant analysis, machine alignment, and certified technical dispatch logs.",
+    "locations": "All Locations, Andhra Pradesh, Telangana",
+    "contactInfo": "+91 800-111-2222 | amc@vpe.com",
+    "charges": "",
+    "active": true
+  },
+  {
+    "kind": "industry",
+    "name": "Rice Milling & Grain Processing",
+    "description": "High-speed optical color sorters, bucket elevators, de-stoners, and polishing machinery.",
+    "locations": "",
+    "contactInfo": "",
+    "charges": "2 to 4 Hours Emergency Response",
+    "active": true
+  },
+  {
+    "kind": "industry",
+    "name": "Cold Storage & Refrigeration Plants",
+    "description": "Ammonia refrigeration plants, semi-hermetic screw compressors, and blast freezers for seafood & perishables.",
+    "locations": "",
+    "contactInfo": "",
+    "charges": "1 to 2 Hours High Priority",
+    "active": true
+  },
+  {
+    "kind": "industry",
+    "name": "Biomass & Co-Generation Power",
+    "description": "Biomass husk boilers, steam turbines, mechanical ash conveyors, and feedwater pumps.",
+    "locations": "",
+    "contactInfo": "",
+    "charges": "4 Hours Response",
+    "active": true
+  },
+  {
+    "kind": "industry",
+    "name": "Food Processing & Edible Oil Refineries",
+    "description": "Solvent extraction plants, edible oil centrifuges, continuous bleaching towers, and deodorizers.",
+    "locations": "",
+    "contactInfo": "",
+    "charges": "4 Hours Response",
+    "active": true
+  },
+  {
+    "kind": "industry",
+    "name": "Aquaculture Feeds & Agro Chemicals",
+    "description": "Pellet mills, twin-screw extruders, drying ovens, and liquid flavor coating sprayers.",
+    "locations": "",
+    "contactInfo": "",
+    "charges": "4 to 6 Hours Response",
+    "active": true
+  }
+]
