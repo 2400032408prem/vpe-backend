@@ -69,13 +69,18 @@ class ComplaintController {
         var actor = accounts.profile(principal.getName());
         return store.update(id, c -> {
             if (!c.visibleTo(actor)) throw missing();
-            boolean allowed = switch (input.status()) {
-                case "Under Review" -> actor.role().equals("admin") && c.status().equals("Submitted");
-                case "In Progress" -> actor.email().equals(c.assignedEngineer()) && c.status().equals("Scheduled");
-                case "Resolved" -> actor.role().equals("admin") && c.status().equals("Completed");
-                default -> false;
+            String requiredRole = switch (input.status()) {
+                case "Under Review", "Resolved" -> "admin";
+                case "In Progress" -> "engineer";
+                default -> throw conflict();
             };
-            if (!allowed) throw conflict();
+            if (!actor.role().equals(requiredRole)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+            String previous = switch (input.status()) {
+                case "Under Review" -> "Submitted";
+                case "In Progress" -> "Scheduled";
+                default -> "Completed";
+            };
+            if (!c.status().equals(previous)) throw conflict();
             return c.transition(input.status(), c.assignedEngineer(), c.scheduledDate(), c.report(), actor.email(), input.remark());
         }).orElseThrow(this::missing);
     }

@@ -55,6 +55,7 @@ class VpeBackendApplicationTests {
         var ticket = json.readTree(customer.call("POST", "complaints",
             "{\"title\":\"Compressor stopped\",\"category\":\"Repair\",\"description\":\"Motor trips\",\"location\":\"Bay 3\"}", 201));
         String path = "complaints/" + ticket.get("id").asString();
+        customer.call("PUT", path + "/status", "{\"status\":\"Under Review\",\"remark\":\"Review\"}", 403);
         Browser second = new Browser();
         second.customer("other@example.com");
         assertEquals("[]", second.call("GET", "complaints", null, 200));
@@ -66,6 +67,7 @@ class VpeBackendApplicationTests {
         engineer.call("GET", path, null, 404);
         Browser admin = new Browser();
         admin.login("admin@vpe.test", "admin-test-password");
+        admin.call("PUT", path + "/status", "{\"status\":\"Resolved\",\"remark\":\"Premature closure\"}", 409);
         admin.call("PUT", path + "/schedule", dispatch, 200);
         admin.call("POST", "logout", "", 204);
         admin.login("admin@vpe.test", "admin-test-password");
@@ -106,6 +108,22 @@ class VpeBackendApplicationTests {
 
 	}
 
+
+    @Test
+    void staffProvisioningAndSessionProtection() throws Exception {
+        Browser admin = new Browser();
+        Browser customer = new Browser();
+        customer.customer("provisioning-check@example.com");
+        String staff = "{\"name\":\"Field Engineer\",\"email\":\"new-engineer@example.com\"}";
+        customer.call("POST", "admin/engineers", staff, 403);
+        admin.login("admin@vpe.test", "admin-test-password");
+        admin.call("POST", "admin/engineers", null, 403);
+        var created = json.readTree(admin.call("POST", "admin/engineers", staff, 201));
+        assertEquals("engineer", created.get("role").asString());
+        admin.call("POST", "admin/engineers", staff, 409);
+        admin.call("POST", "logout", "", 204);
+        admin.call("GET", "admin/accounts", null, 401);
+    }
 
     @Test
     void directoryAndEquipmentWorkflows() throws Exception {
